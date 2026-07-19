@@ -14,6 +14,5 @@ python src/predict.py --features features.csv --model "$MODEL_PATH" --output "$O
 echo "Running AI Causal Inference layer..."
 REPORT_PATH="$(dirname "$OUTPUT_PATH")/ai_summary.md"
 python src/generate_insights.py --predictions "$OUTPUT_PATH" --output-report "$REPORT_PATH"
-# ==========================================
 
 echo "Pipeline executed end-to-end successfully!"
