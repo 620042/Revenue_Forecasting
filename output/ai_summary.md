@@ -1,31 +1,48 @@
-# Executive-Ready Business Intelligence Report: Growth & Media Mix Strategy
+# Forecast summary
 
-## 1. Executive Summary
-The upcoming aggregate planning period presents an exceptionally strong, high-leverage growth outlook. With a planned total media budget of **$2,181,943.02**, the model projects a **Median Target Revenue of $108,712,376.58**, representing an expected blended **ROAS of 49.82x**. 
+_generated 2026-07-19 13:01 UTC (offline, no api)_
 
-### Strategic Interpretation:
-* **The Leverage Profile:** A 49.82x median ROAS indicates that paid media is not acting as the sole engine of customer acquisition, but rather as an optimization catalyst. This performance outlook assumes a highly potent baseline of organic traffic, strong direct-to-consumer brand equity, and high-margin repeat customer behavior (retention-driven LTV). 
-* **Outlook:** The business is poised for explosive growth, but the extreme ROAS profile signals that paid media spend is hyper-sensitive. Small changes in ad efficiency will have highly magnified impacts on top-line revenue.
+## summary
 
----
+p10 / p50 / p90 under the current spend plan:
 
-## 2. Variance Analysis
-The spread between the Conservative Revenue Lower Bound (**$43,447,942.79 at 19.91x ROAS**) and the Optimistic Upper Bound (**$303,530,870.29 at 139.11x ROAS**) is extraordinarily wide ($260.1M delta). This variance is explained by three critical systemic factors:
+| days | spend | rev p10 | rev p50 | rev p90 | roas p10 | roas p50 | roas p90 |
+|-----:|------:|--------:|--------:|--------:|---------:|---------:|---------:|
+| 30 | $68,260.16 | $267,502.80 | $331,362.69 | $439,737.58 | 3.92x | 4.85x | 6.44x |
+| 60 | $136,440.48 | $515,610.40 | $672,313.45 | $873,323.78 | 3.78x | 4.93x | 6.40x |
+| 90 | $184,884.47 | $726,963.65 | $973,266.84 | $1,281,451.37 | 3.93x | 5.26x | 6.93x |
 
-* **Paid-to-Organic Halo Multiplier:** At the optimistic upper bound, paid media triggers a massive viral/organic flywheel (high social sharing, referral loops, and word-of-mouth). If this referral coefficient degrades or platform algorithms suppress organic reach, performance collapses back toward the conservative baseline.
-* **Supply Chain and Inventory Elasticity:** To realize the upper-bound revenue of $303.5M, inventory levels must scale by over 700% compared to the lower bound. Stockouts in high-demand SKUs will immediately cap growth, forcing a hard regression to the median or lower bounds despite optimal ad performance.
-* **Ad Platform Attribution and CPM Volatility:** The conservative bound (19.91x ROAS) reflects a high-CAC environment driven by ad platform updates (e.g., privacy changes, signal loss) and seasonal bidding wars. The optimistic bound assumes flawless platform attribution, highly stable CPMs, and maximum conversion rate efficiency (CR).
+30d median roas ~ **4.85x**. roas looks okay for planning. use p10 as a safer floor for budget / inventory.
 
----
+## variance / weird days
 
-## 3. Operational Risk Assessment
-To safeguard the $2.18M budget and defend the $108.7M median revenue target, we must address critical operational risks and budget inefficiencies.
+p90 - p10 on 90d revenue ~ **$554,488**.
 
-### Key Risk Areas & Budget Inefficiencies:
-* **Attribution Inflation (Over-Reporting):** In high-ROAS scenarios, platforms frequently claim credit for organic/direct conversions (specifically via view-through or last-click models). This leads to budget being wasted on audiences who would have purchased anyway.
-* **Diminishing Returns on Scale:** Paid media channels scale non-linearly. Aggressively pushing spend to hit upper-bound targets will drive up CAC and rapidly decay the blended ROAS.
+why the range moves:
+- seasonality (month / dow)
+- channel mix + recent 7d/28d roas
+- spend is nonlinear in the model (log/sqrt) so scaling budget changes marginal return
 
-### Actionable Downside Risk Adjustments:
-1. **Implement Continuous Incrementality Testing:** Immediately transition from last-touch attribution to geo-matched testing and matched-market testing. This isolates the true incremental lift of paid spend and prevents over-allocation to branded search and retargeting campaigns that cannibalize organic sales.
-2. **Deploy a Dynamic Budget Pacing Guardrail:** Establish weekly spend thresholds. If weekly blended ROAS drops below **22x** (just above the conservative floor), automatically shift up to 30% of the active budget into top-of-funnel (ToF) audience building or pause low-performing mid-funnel campaigns to protect liquidity.
-3. **Establish an Inventory-Matched Ad Trigger:** Sync product catalog feeds with real-time inventory management software. Automatically pause campaigns for any SKU where inventory levels fall below 14 days of forecasted velocity, shifting ad budget instantly to high-margin, high-stock alternatives.
+signals:
+- wide interval on 2025-12-03 (width ~$105,999, spend $10,327)
+- wide interval on 2025-12-01 (width ~$92,376, spend $62,337)
+- wide interval on 2024-11-29 (width ~$91,017, spend $39,987)
+
+## channels (30d)
+
+- Google: spend $58,225 (83%), median roas 3.72x (2.85x - 5.74x)
+- Meta: spend $8,234 (12%), median roas 6.32x (3.81x - 13.53x)
+- Bing: spend $3,704 (5%), median roas 15.98x (4.12x - 25.67x)
+- most budget is on Google (83%) - watch if cpa goes up
+
+## risks / notes
+
+- meta revenue is estimated (no purchase revenue in the csv). treat meta numbers as approximate.
+- we use platform attribution as-is, so google/bing/meta can overlap on the same sales.
+- simple rule: if weekly roas drops under 30d p10 (3.92x), trim prospecting 15-25% until it recovers.
+
+## method (short)
+
+- quantile HGBR on log1p(revenue), then roas = revenue / spend
+- horizons = last 30/60/90 days under this spend plan
+- report is fully offline
